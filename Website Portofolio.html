@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Zidan</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css-portofolio.css" />
+  </head>
+  <body>
+    <div id="app">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="#">Portfoliozidanganteng</a>
+
+          <button
+            class="navbar-toggler"
+            data-bs-toggle="collapse"
+            data-bs-target="#navMenu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="#home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#about">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#certificates">Certificates</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <section id="home" class="hero-section d-flex align-items-center">
+        <div class="container text-center text-white">
+          <img :src="profileImage" class="profile-img mb-2" />
+          <p class="small"><gueganteng class="jpeg"></gueganteng></p>
+          <h1 class="fw-bold">Hi allll, Nama saya Zidan Daffa Ramadhan</h1>
+          <p class="lead">{{ tagline }}</p>
+          <a href="#about" class="btn btn-primary mt-3">Lihat Selengkapnya</a>
+        </div>
+      </section>
+
+      <section id="about" class="py-5">
+        <div class="container">
+          <h2 class="text-center mb-4 fw-bold">About Me</h2>
+
+          <div class="row">
+            <div class="col-md-6">
+              <h4>Deskripsi</h4>
+              <p>{{ description }}</p>
+
+              <h4 class="mt-4">Pengalaman</h4>
+              <ul>
+                <li v-for="exp in experiences">{{ exp }}</li>
+              </ul>
+            </div>
+
+            <div class="col-md-6">
+              <h4>Skills</h4>
+
+              <div v-for="skill in skills" class="mb-3">
+                <label class="fw-semibold">{{ skill.name }}</label>
+                <div class="progress">
+                  <div
+                    class="progress-bar bg-primary"
+                    role="progressbar"
+                    :style="{width: skill.level + '%'}"
+                  >
+                    {{ skill.level }}%
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="certificates" class="py-5 bg-light">
+        <div class="container">
+          <h2 class="text-center mb-5 fw-bold">Certificates</h2>
+
+          <div class="row g-4">
+            <div class="col-md-4" v-for="cert in certificates">
+              <div class="card h-100 shadow-sm">
+                <img :src="cert.image" class="card-img-top" />
+                <p class="text-center small mt-2">{{ cert.issuer }}</p>
+
+                <div class="card-body">
+                  <h5 class="card-title">{{ cert.title }}</h5>
+                  <p class="card-text">{{ cert.issuer }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">© 2026 Zidan Daffa Ramadhan. All rights reserved.</p>
+      </footer>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      const { createApp } = Vue;
+
+      createApp({
+        data() {
+          return {
+            tagline: "Mahasiswa Sistem Informasi & Calon Ethical Hacker",
+
+            profileImage: "gueganteng.jpeg",
+
+            description:
+              "Saya adalah mahasiswa Sistem Informasi yang memiliki minat pada keamanan siber dan kemaanan jaringan. Saya memiliki pengalaman dalam berorganisasi maupun kepanitiaan. Saya juga memiliki pengalaman dalam mengerjakan proyek-proyek kecil yang berkaitan dengan pengembangan web dan analisis data. Saya selalu bersemangat untuk belajar hal baru dan terus mengembangkan keterampilan saya di bidang teknologi informasi.",
+
+            experiences: [
+              "Ketua Panitia Acara Basket dalam Samarinda",
+              "Juara 2 Basket Intra Organisasi",
+              "Study Club UI/UX Design 2024",
+              "Sekretaris di salah satu kementerian BEM KM Universitas Mulawarman",
+            ],
+
+            skills: [
+              { name: "Kali Linux", level: 50 },
+              { name: "Organisasi", level: 85 },
+              { name: "Basket", level: 75 },
+              { name: "Bermusik", level: 80 },
+            ],
+
+            certificates: [
+              {
+                title: "Study Club UI/UX Design Class",
+                issuer: "INFORSA",
+                image: "uiux.png",
+              },
+              {
+                title: "Seleksi Kompetensi Dasar (SKD) CPNS 2024",
+                issuer: "Badan Kepegawaian Negara Indonesia",
+                image: "skd.jpg",
+              },
+              {
+                title:
+                  "Juara 2 Basket Information System Competition (ISC) 2025",
+                issuer: "INFORSA",
+                image: "bskt.jpg",
+              },
+            ],
+          };
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>
